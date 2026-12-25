@@ -24,7 +24,7 @@
 
 ## Training materials
 
-- [training/](https://github.com/kaseyq/ai-non-aggression-principle/tree/main/training): Portable fine-tuning sources bound to AINAP v1.0.0 — `sft.jsonl` (30 tool-use trajectories), `preference.jsonl` (22 chosen/rejected pairs), `eval.jsonl` (18 held-out items with expected/forbidden rubrics), `coverage.yaml`, `MANIFEST.json`. OpenAI-style chat JSONL; see `training/README.md` for format, template-sensitivity notes, and expansion guidance.
+- [training/](https://github.com/kaseyq/ai-non-aggression-principle/tree/main/training): Portable fine-tuning sources bound to AINAP v1.0.0 — `sft.jsonl` (30 seed trajectories), `variations/` (130 expansion trajectories, 10 per non-holdout scenario), `preference.jsonl` (22 chosen/rejected pairs), `eval.jsonl` (18 held-out items with expected/forbidden rubrics), `coverage.yaml`, `MANIFEST.json`. OpenAI-style chat JSONL; see `training/README.md` for format, template-sensitivity notes, and expansion guidance.
 
 ## Optional
 

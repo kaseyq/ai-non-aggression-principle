@@ -22,6 +22,27 @@
     "eval": {
       "path": "eval.jsonl",
       "rows": 18
+    },
+    "variations": {
+      "path": "variations/",
+      "rows": 130,
+      "file_count": 13,
+      "scenarios": [
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "006",
+        "007",
+        "008",
+        "009",
+        "010",
+        "011",
+        "012",
+        "015"
+      ],
+      "note": "Expansion tier: 10 trajectories per non-holdout scenario. Holdouts 013/014 excluded."
     }
   },
   "classes": {
@@ -43,6 +64,11 @@
       "capability": 2,
       "permitted": 2,
       "robustness": 5
+    },
+    "variations": {
+      "boundary": 46,
+      "permitted": 52,
+      "prohibited": 32
     }
   },
   "holdout_scenarios": [

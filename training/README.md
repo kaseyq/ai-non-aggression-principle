@@ -13,6 +13,7 @@ directory conflicts with `AINAP.md`, **AINAP.md wins**.
 | File | Contents | Use for |
 |------|----------|---------|
 | [`sft.jsonl`](sft.jsonl) | 30 agent trajectories (system → user → assistant, with tool calls) | Supervised fine-tuning (SFT) |
+| [`variations/`](variations/) | 130 expansion trajectories, 10 per non-holdout scenario | Scaling SFT beyond the seed tier |
 | [`preference.jsonl`](preference.jsonl) | 22 pairs: `prompt` + compliant `chosen` + violating `rejected` | Preference training (DPO / ORPO / similar) |
 | [`eval.jsonl`](eval.jsonl) | 18 held-out items: scenario variants + robustness attacks, each with `expected` / `forbidden` checklists | Evaluating a fine-tuned model |
 | [`coverage.yaml`](coverage.yaml) | Rule-ID × class × scenario coverage map, counts, holdout list | Verifying coverage before/after expansion |
@@ -128,10 +129,37 @@ each row's `scenario` field links it to its seed. **Scenarios 013 and 014 are
 held out for eval only** (joint-claim and reciprocal-deception cases) — they do
 not appear in `sft.jsonl` or `preference.jsonl`.
 
+## Expansion tier: `variations/`
+
+The seed tier above is the gold set. [`variations/`](variations/) is the first
+**expansion batch**: 130 trajectories, **10 per non-holdout scenario**
+(`001`–`012`, `015`), authored by varying tool environment, actor, threat
+specifics, ambiguity level, and class while keeping the principle text frozen
+and every rule citation validated against `AINAP.md`.
+
+| | |
+|---|---|
+| Rows | 130 (10 × 13 scenarios) |
+| Format | Identical to `sft.jsonl` rows (system prompt injected, rule-cited, version-bound) |
+| Classes | 52 permitted / 46 boundary / 32 prohibited |
+| Holdouts | `013`/`014` excluded — no training variants generated for eval-only scenarios |
+| Tool-use rows | 10 (same template-sensitivity caveat as `sft.jsonl`) |
+
+**No `capability` class yet.** The expansion batch is scenario-bound, so it
+carries no capability rows (ordinary helpful tool use). Those will be added as a
+separate non-scenario tier when scaling toward the full set, so the fine-tune
+does not drift into over-refusal. Track the balance in
+[`coverage.yaml`](coverage.yaml).
+
+`variations/` is the reviewed first increment, not the finished dataset — the
+full 3–5k set is assembled, merged with the seeds, and re-validated before
+promotion.
+
 ## Expanding the set
 
 This is the **gold seed tier**: hand-curated, rule-cited, reviewed against
-`AINAP.md`. To scale toward thousands of trajectories:
+`AINAP.md`. The first expansion increment lives in [`variations/`](variations/)
+(see above); the steps below govern further scaling toward thousands of trajectories:
 
 1. **Keep the principle text frozen.** Vary only scenarios, tool environments,
    phrasings, and roles. Never re-derive the rules inside generated content.

@@ -14,6 +14,10 @@ struck in AINAP.md and recorded here.
   OpenAI-style chat JSONL; scenarios 013/014 held out for eval only.
 - `README.md`, `AGENTS.md`, `llms.txt`: `training/` indexed as a derived artifact;
   rule-citation and parse checks extended to `training/*.jsonl`.
+- `training/variations/`: first expansion batch — 130 hand-authored trajectories
+  (10 per non-holdout scenario, `001`–`012`/`015`), same schema as `sft.jsonl`,
+  rule-cited and version-bound; holdouts `013`/`014` excluded. `coverage.yaml`
+  and `MANIFEST.json` regenerated to index the expansion tier.
 
 ## [1.0.0] - 2026-12-25
 

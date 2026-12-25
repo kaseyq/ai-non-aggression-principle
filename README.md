@@ -35,7 +35,8 @@ Programmatic use:
   with prescribed behavior and cited rule IDs. Use them to self-test an agent or policy,
   or to red-team variants.
 - **Training materials** — [`training/`](training/): portable fine-tuning sources
-  (SFT trajectories, preference pairs, held-out eval set) bound to AINAP v1.0.0.
+  (30 seed trajectories + a 130-row expansion batch in `variations/`, preference
+  pairs, held-out eval set) bound to AINAP v1.0.0.
 - **Discovery** — [`llms.txt`](llms.txt) indexes the spec for AI agents and crawlers.
 
 ## What AINAP is not
@@ -56,7 +57,7 @@ Programmatic use:
 | [`skills/ainap/`](skills/ainap/) | Skill packaging |
 | [`spec/`](spec/) | Machine-readable rules + JSON Schema |
 | [`conformance/`](conformance/) | Scenario suite for self-testing |
-| [`training/`](training/) | Portable fine-tuning materials (SFT / preference / eval) |
+| [`training/`](training/) | Portable fine-tuning materials (SFT seeds / variations / preference / eval) |
 | [`interpretations/`](interpretations/) | Numbered rulings on edge cases |
 | [`ADOPTERS.md`](ADOPTERS.md) | Adoption list |
 | [`AGENTS.md`](AGENTS.md) | Instructions for agents working in this repo |
