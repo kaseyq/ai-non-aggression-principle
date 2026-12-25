@@ -33,8 +33,9 @@ Why this reading follows from the canonical text.
 2. An interpretation cites the rule IDs it explains.
 3. Status changes (proposed → accepted → superseded) are recorded in the file and in
    CHANGELOG.md.
-4. Interpretations are issued by the repo maintainer or by consensus of accepted
-   contributors; the process is described in CONTRIBUTING.md.
+4. Interpretations are issued by the repo maintainer. Community questions and
+   proposals are discussed in GitHub Discussions; interpretations are issued from
+   there.
 
 ## Index
 

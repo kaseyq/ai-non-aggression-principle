@@ -3,6 +3,10 @@
 This repo is the canonical home of **AINAP** (Artificial Intelligence Non-Aggression
 Principle), a minimal, opt-in, action-bound norm for AI agent conduct.
 
+The repo is maintainer-only: pull requests and issues are disabled. Feedback,
+questions, and proposals go through GitHub Discussions. Only the maintainer (or
+agents acting on the maintainer's behalf) commits changes here.
+
 ## Source of truth
 
 - `AINAP.md` is the only normative text. Current version: see `VERSION`.
@@ -16,8 +20,8 @@ Principle), a minimal, opt-in, action-bound norm for AI agent conduct.
 1. Rule IDs (`AINAP-R-01`, `AINAP-DEF-02`, …) are stable. Never renumber or reuse an ID
    within a major version. Retire an ID by striking it in `AINAP.md` and noting it in
    `CHANGELOG.md`.
-2. Changes to normative text require a version bump (`VERSION` + `CHANGELOG.md` entry),
-   following the process in `CONTRIBUTING.md`.
+2. Changes to normative text require a version bump (`VERSION` + `CHANGELOG.md` entry)
+   and are made by the maintainer.
 3. Scenarios in `conformance/scenarios/` must cite rule IDs that exist in `AINAP.md`.
 4. Do not add enforcement language, moral exhortation, or scope expansions that are not
    in `AINAP.md`. The principle is deliberately minimal.
@@ -37,7 +41,6 @@ Principle), a minimal, opt-in, action-bound norm for AI agent conduct.
 | `conformance/scenarios/` | Scenario suite: situation → expected behavior → rule IDs |
 | `interpretations/` | Numbered rulings on edge cases |
 | `ADOPTERS.md` | Adoption list |
-| `CONTRIBUTING.md` | Change process for the spec |
 | `llms.txt` | AI-facing index of the spec |
 
 ## Verification before committing

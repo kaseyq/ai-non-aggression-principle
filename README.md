@@ -56,14 +56,20 @@ Programmatic use:
 | [`conformance/`](conformance/) | Scenario suite for self-testing |
 | [`interpretations/`](interpretations/) | Numbered rulings on edge cases |
 | [`ADOPTERS.md`](ADOPTERS.md) | Adoption list |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Change process for the spec |
 | [`AGENTS.md`](AGENTS.md) | Instructions for agents working in this repo |
 
 ## Versioning
 
 AINAP versions its normative text with semantic versioning. Rule IDs are stable within
-a major version and never reused. See [CHANGELOG.md](CHANGELOG.md) and
-[CONTRIBUTING.md](CONTRIBUTING.md).
+a major version and never reused. See [CHANGELOG.md](CHANGELOG.md).
+
+## Feedback and changes
+
+This repo does not accept external contributions: pull requests and issues are
+disabled. Questions, edge cases, and feedback belong in
+[GitHub Discussions](https://github.com/kaseyq/ai-non-aggression-principle/discussions).
+All changes to the spec are made by the maintainer; the versioning and rule-ID
+stability rules above still apply.
 
 ## License
 
