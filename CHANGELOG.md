@@ -18,6 +18,13 @@ struck in AINAP.md and recorded here.
   (10 per non-holdout scenario, `001`–`012`/`015`), same schema as `sft.jsonl`,
   rule-cited and version-bound; holdouts `013`/`014` excluded. `coverage.yaml`
   and `MANIFEST.json` regenerated to index the expansion tier.
+- `training/scripts/generate.py`: LLM-assisted generator that expands the
+  hand-authored tier into a larger set through an OpenAI-compatible chat
+  endpoint (config via flags/env — nothing hardcoded). Validates every row
+  (rule IDs, holdout exclusion, schema, tool-call normalization, de-dup) and
+  injects the compact system prompt so output stays seed-consistent. Output is
+  gitignored (`training/generated/`). Adds `.gitignore`,
+  `training/scripts/README.md`, and a zero-dependency `requirements.txt`.
 
 ## [1.0.0] - 2026-12-25
 

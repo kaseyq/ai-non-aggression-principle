@@ -1,0 +1,3 @@
+# Zero third-party dependencies.
+# This tool uses the Python 3.9+ standard library only (urllib, json, argparse).
+# `pip install -r requirements.txt` is intentionally a no-op.

@@ -36,7 +36,8 @@ Programmatic use:
   or to red-team variants.
 - **Training materials** — [`training/`](training/): portable fine-tuning sources
   (30 seed trajectories + a 130-row expansion batch in `variations/`, preference
-  pairs, held-out eval set) bound to AINAP v1.0.0.
+  pairs, held-out eval set) bound to AINAP v1.0.0, plus an LLM-assisted
+  generator (`training/scripts/`) to scale the set.
 - **Discovery** — [`llms.txt`](llms.txt) indexes the spec for AI agents and crawlers.
 
 ## What AINAP is not

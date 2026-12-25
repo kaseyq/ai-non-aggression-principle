@@ -174,6 +174,27 @@ This is the **gold seed tier**: hand-curated, rule-cited, reviewed against
 5. **Re-validate** after expansion: every cited rule ID must exist in
    `AINAP.md`, and rows must not contradict `AINAP.md`.
 
+## Generating more data (LLM-assisted)
+
+[`scripts/generate.py`](scripts/generate.py) implements the expansion path above:
+it calls an OpenAI-compatible chat endpoint (llama.cpp, ollama, vLLM, OpenAI, …)
+to generate new trajectories for each scenario, grounded in the rule text, the
+scenario's expected behavior, and few-shot examples from this tier. Every row is
+validated (rule IDs, holdout exclusion, schema, tool-call normalization,
+de-duplication), and the compact system prompt is injected by the tool, so output
+stays consistent with the seeds.
+
+```sh
+export AINAP_GEN_BASE_URL=http://localhost:8081/v1
+export AINAP_GEN_MODEL=<model-id>
+python3 training/scripts/generate.py --total 4000 --append
+```
+
+Endpoint and model come from flags or environment variables — nothing local is
+hardcoded. Output goes to a **gitignored** directory (`training/generated/` by
+default); review a sample before promoting anything into the committed set. See
+[`scripts/README.md`](scripts/README.md) for flags and hybrid-reasoning notes.
+
 ## Versioning
 
 Materials are bound to the AINAP version in `MANIFEST.json` (`ainap_version`,
