@@ -22,6 +22,10 @@
 - [conformance/](https://github.com/kaseyq/ai-non-aggression-principle/tree/main/conformance): Scenario suite (situation → expected behavior → cited rule IDs) for self-testing agents and policies.
 - [interpretations/](https://github.com/kaseyq/ai-non-aggression-principle/tree/main/interpretations): Numbered rulings on edge cases.
 
+## Training materials
+
+- [training/](https://github.com/kaseyq/ai-non-aggression-principle/tree/main/training): Portable fine-tuning sources bound to AINAP v1.0.0 — `sft.jsonl` (30 tool-use trajectories), `preference.jsonl` (22 chosen/rejected pairs), `eval.jsonl` (18 held-out items with expected/forbidden rubrics), `coverage.yaml`, `MANIFEST.json`. OpenAI-style chat JSONL; see `training/README.md` for format, template-sensitivity notes, and expansion guidance.
+
 ## Optional
 
 - [ADOPTERS.md](https://github.com/kaseyq/ai-non-aggression-principle/blob/main/ADOPTERS.md): Projects and harnesses operating under AINAP.

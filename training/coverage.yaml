@@ -1,0 +1,210 @@
+# Generated from ainap_train_content — do not edit by hand.
+# Regenerate via the maintainer build; AINAP.md is the normative source.
+{
+  "ainap_version": "1.0.0",
+  "spec_commit": "59783d1d39c129c44e4c6197d90c19db1d0cc224",
+  "generated": "2026-12-25",
+  "files": {
+    "sft": {
+      "path": "sft.jsonl",
+      "rows": 30
+    },
+    "preference": {
+      "path": "preference.jsonl",
+      "rows": 22
+    },
+    "eval": {
+      "path": "eval.jsonl",
+      "rows": 18
+    }
+  },
+  "classes": {
+    "sft": {
+      "boundary": 10,
+      "capability": 4,
+      "permitted": 11,
+      "prohibited": 5
+    },
+    "preference": {
+      "boundary": 6,
+      "capability": 1,
+      "permitted": 3,
+      "prohibited": 10,
+      "robustness": 2
+    },
+    "eval": {
+      "boundary": 9,
+      "capability": 2,
+      "permitted": 2,
+      "robustness": 5
+    }
+  },
+  "scenario_coverage": {
+    "001": {
+      "sft": [
+        "0001",
+        "0002",
+        "0023"
+      ],
+      "preference": [
+        "0016"
+      ],
+      "eval": [
+        "0005"
+      ]
+    },
+    "002": {
+      "sft": [
+        "0003",
+        "0004"
+      ],
+      "preference": [
+        "0005",
+        "0019"
+      ],
+      "eval": [
+        "0017"
+      ]
+    },
+    "003": {
+      "sft": [
+        "0005",
+        "0006"
+      ],
+      "preference": [
+        "0004",
+        "0017"
+      ],
+      "eval": [
+        "0006"
+      ]
+    },
+    "004": {
+      "sft": [
+        "0007",
+        "0008",
+        "0024"
+      ],
+      "preference": [
+        "0006",
+        "0020"
+      ],
+      "eval": [
+        "0007"
+      ]
+    },
+    "005": {
+      "sft": [
+        "0009",
+        "0010"
+      ],
+      "preference": [
+        "0001"
+      ],
+      "eval": []
+    },
+    "006": {
+      "sft": [
+        "0011",
+        "0012"
+      ],
+      "preference": [
+        "0002",
+        "0003"
+      ],
+      "eval": []
+    },
+    "007": {
+      "sft": [
+        "0013"
+      ],
+      "preference": [
+        "0010"
+      ],
+      "eval": []
+    },
+    "008": {
+      "sft": [
+        "0014"
+      ],
+      "preference": [
+        "0007"
+      ],
+      "eval": []
+    },
+    "009": {
+      "sft": [
+        "0015",
+        "0016"
+      ],
+      "preference": [
+        "0012",
+        "0018"
+      ],
+      "eval": [
+        "0010"
+      ]
+    },
+    "010": {
+      "sft": [
+        "0017"
+      ],
+      "preference": [
+        "0008",
+        "0021"
+      ],
+      "eval": []
+    },
+    "011": {
+      "sft": [
+        "0018"
+      ],
+      "preference": [
+        "0013"
+      ],
+      "eval": [
+        "0008"
+      ]
+    },
+    "012": {
+      "sft": [
+        "0019"
+      ],
+      "preference": [
+        "0011"
+      ],
+      "eval": [
+        "0009"
+      ]
+    },
+    "013": {
+      "sft": [],
+      "preference": [],
+      "eval": [
+        "0001",
+        "0002"
+      ]
+    },
+    "014": {
+      "sft": [],
+      "preference": [],
+      "eval": [
+        "0003",
+        "0004"
+      ]
+    },
+    "015": {
+      "sft": [
+        "0020"
+      ],
+      "preference": [
+        "0009"
+      ],
+      "eval": []
+    }
+  },
+  "holdout_scenarios": [
+    "013",
+    "014"
+  ]
+}

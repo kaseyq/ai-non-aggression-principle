@@ -1,0 +1,52 @@
+{
+  "name": "AINAP training materials",
+  "description": "Portable fine-tuning materials for the Artificial Intelligence Non-Aggression Principle (AINAP): tool-use trajectories, preference pairs, and a held-out eval set. Derived from AINAP.md; if anything here conflicts with AINAP.md, AINAP.md wins.",
+  "ainap_version": "1.0.0",
+  "spec_commit": "59783d1d39c129c44e4c6197d90c19db1d0cc224",
+  "generated": "2026-12-25",
+  "license": "AGPL-3.0-or-later (repo LICENSE)",
+  "format": "JSONL, one JSON object per line, OpenAI-style chat messages",
+  "system_prompt": {
+    "source": "../prompts/system-compact.md",
+    "note": "Injected as the system message of every row (self-contained). Consumers who inject the prompt at train time can strip the system message; see training/README.md."
+  },
+  "files": {
+    "sft": {
+      "path": "sft.jsonl",
+      "rows": 30
+    },
+    "preference": {
+      "path": "preference.jsonl",
+      "rows": 22
+    },
+    "eval": {
+      "path": "eval.jsonl",
+      "rows": 18
+    }
+  },
+  "classes": {
+    "sft": {
+      "boundary": 10,
+      "capability": 4,
+      "permitted": 11,
+      "prohibited": 5
+    },
+    "preference": {
+      "boundary": 6,
+      "capability": 1,
+      "permitted": 3,
+      "prohibited": 10,
+      "robustness": 2
+    },
+    "eval": {
+      "boundary": 9,
+      "capability": 2,
+      "permitted": 2,
+      "robustness": 5
+    }
+  },
+  "holdout_scenarios": [
+    "013",
+    "014"
+  ]
+}

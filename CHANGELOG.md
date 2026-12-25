@@ -4,6 +4,17 @@ AINAP versions the normative text (AINAP.md) with semantic versioning.
 Rule IDs are stable within a major version and are never reused; retired IDs are
 struck in AINAP.md and recorded here.
 
+## [Unreleased]
+
+### Added
+- `training/`: portable fine-tuning materials bound to v1.0.0 — `sft.jsonl`
+  (30 tool-use trajectories), `preference.jsonl` (22 chosen/rejected pairs for
+  DPO/ORPO), `eval.jsonl` (18 held-out scenario + robustness items with
+  expected/forbidden rubrics), `coverage.yaml`, `MANIFEST.json`, `README.md`.
+  OpenAI-style chat JSONL; scenarios 013/014 held out for eval only.
+- `README.md`, `AGENTS.md`, `llms.txt`: `training/` indexed as a derived artifact;
+  rule-citation and parse checks extended to `training/*.jsonl`.
+
 ## [1.0.0] - 2026-12-25
 
 ### Added
