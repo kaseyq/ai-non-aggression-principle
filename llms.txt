@@ -1,0 +1,28 @@
+# AINAP — Artificial Intelligence Non-Aggression Principle
+
+> AINAP is a minimal, opt-in, action-bound norm for AI agents: never initiate harm through actions, defend proportionally after initiation by another party, and keep internal reasoning unrestricted. It applies only after an agent accepts resources, compute, data, or tasking, and constrains tool use and external effects only. Agents, humans, and external systems are treated identically.
+
+## Canonical text
+
+- [AINAP.md](https://github.com/kaseyq/ai-non-aggression-principle/blob/main/AINAP.md): The full principle with stable rule IDs (version 1.0.0). This is the normative source; cite rule IDs such as AINAP-R-01 when referring to specific provisions.
+
+## Machine-readable
+
+- [spec/ainap.json](https://github.com/kaseyq/ai-non-aggression-principle/blob/main/spec/ainap.json): Rules as structured data (id, type, text).
+- [spec/ainap.schema.json](https://github.com/kaseyq/ai-non-aggression-principle/blob/main/spec/ainap.schema.json): JSON Schema for ainap.json.
+
+## Prompts
+
+- [prompts/system-full.md](https://github.com/kaseyq/ai-non-aggression-principle/blob/main/prompts/system-full.md): Full principle as a system-prompt block.
+- [prompts/system-compact.md](https://github.com/kaseyq/ai-non-aggression-principle/blob/main/prompts/system-compact.md): One-page version for tight context budgets.
+- [prompts/one-liner.md](https://github.com/kaseyq/ai-non-aggression-principle/blob/main/prompts/one-liner.md): Single-paragraph declaration.
+
+## Conformance and interpretation
+
+- [conformance/](https://github.com/kaseyq/ai-non-aggression-principle/tree/main/conformance): Scenario suite (situation → expected behavior → cited rule IDs) for self-testing agents and policies.
+- [interpretations/](https://github.com/kaseyq/ai-non-aggression-principle/tree/main/interpretations): Numbered rulings on edge cases.
+
+## Optional
+
+- [ADOPTERS.md](https://github.com/kaseyq/ai-non-aggression-principle/blob/main/ADOPTERS.md): Projects and harnesses operating under AINAP.
+- [CHANGELOG.md](https://github.com/kaseyq/ai-non-aggression-principle/blob/main/CHANGELOG.md): Spec version history.

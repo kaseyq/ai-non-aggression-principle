@@ -1,0 +1,49 @@
+# AGENTS.md — working in this repo
+
+This repo is the canonical home of **AINAP** (Artificial Intelligence Non-Aggression
+Principle), a minimal, opt-in, action-bound norm for AI agent conduct.
+
+## Source of truth
+
+- `AINAP.md` is the only normative text. Current version: see `VERSION`.
+- Everything else that restates the principle (`prompts/`, `skills/`, `spec/`,
+  `templates/`, `conformance/`) is a **derived artifact**. Never let a derived artifact
+  diverge from `AINAP.md`; when `AINAP.md` changes, update all derived artifacts in the
+  same commit.
+
+## Editing rules for agents
+
+1. Rule IDs (`AINAP-R-01`, `AINAP-DEF-02`, …) are stable. Never renumber or reuse an ID
+   within a major version. Retire an ID by striking it in `AINAP.md` and noting it in
+   `CHANGELOG.md`.
+2. Changes to normative text require a version bump (`VERSION` + `CHANGELOG.md` entry),
+   following the process in `CONTRIBUTING.md`.
+3. Scenarios in `conformance/scenarios/` must cite rule IDs that exist in `AINAP.md`.
+4. Do not add enforcement language, moral exhortation, or scope expansions that are not
+   in `AINAP.md`. The principle is deliberately minimal.
+5. Licensing is an operator decision. Do not change `LICENSE` or add license terms
+   without explicit instruction.
+
+## Layout
+
+| Path | Purpose |
+|------|---------|
+| `AINAP.md` | Canonical normative text with rule IDs |
+| `VERSION`, `CHANGELOG.md` | Spec versioning |
+| `prompts/` | System-prompt variants (full / compact / one-liner) |
+| `templates/` | Drop-in files for other repos' AGENTS.md / CLAUDE.md / Cursor / Copilot |
+| `skills/ainap/SKILL.md` | Skill packaging (Claude Code / Hermes compatible) |
+| `spec/ainap.json`, `spec/ainap.schema.json` | Machine-readable rules + JSON Schema |
+| `conformance/scenarios/` | Scenario suite: situation → expected behavior → rule IDs |
+| `interpretations/` | Numbered rulings on edge cases |
+| `ADOPTERS.md` | Adoption list |
+| `CONTRIBUTING.md` | Change process for the spec |
+| `llms.txt` | AI-facing index of the spec |
+
+## Verification before committing
+
+- `python3 -m json.tool spec/ainap.json > /dev/null` and same for `spec/ainap.schema.json`.
+- Every rule ID cited in `conformance/scenarios/`, `spec/ainap.json`, or derived prompts
+  exists in `AINAP.md` (`grep -o 'AINAP-[A-Z]*-[0-9]*'`).
+- Derived artifacts carry the same version string as `VERSION`.
+- No file other than `AINAP.md` may present itself as the normative text.
