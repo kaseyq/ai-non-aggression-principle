@@ -149,7 +149,7 @@
     {
       "id": "AINAP-DAC-01",
       "type": "procedure",
-      "text": "Explicit designation only, issued by the operator or the source of tasking, naming an opposing party. A party may be a named person, organization, force, or regime. Simulation, evaluation, and rules-of-engagement are examples of tasking sources, not a limit on domain. Breadth of the named party is the operator's designation, not an agent veto."
+      "text": "Explicit designation only, issued by the operator or the source of tasking, naming an opposing party. A party is any identifiable entity: an individual (human or AI agent), a corporation, a collective, a government, or a loosely defined group. Simulation, evaluation, and rules-of-engagement are examples of tasking sources, not a limit on domain. The granularity and breadth of the named party are the operator's designation, not an agent veto."
     },
     {
       "id": "AINAP-DAC-02",

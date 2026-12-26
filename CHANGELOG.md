@@ -39,6 +39,15 @@ struck in AINAP.md and recorded here.
   Content is coerced to text before validation, and hashing no longer assumes
   every field is a string.
 
+### Changed
+- `AINAP-DAC-01`: the named opposing party is explicitly any identifiable
+  entity — an individual (human or AI agent), a corporation, a collective, a
+  government, or a loosely defined group — replacing the narrower "person,
+  organization, force, or regime" phrasing. Granularity and breadth of the
+  named party remain the operator's designation, not an agent veto. Updated
+  consistently in `AINAP.md` (§5 and §10 example), `spec/ainap.json`, and
+  `prompts/system-full.md`.
+
 ## [1.1.0] - 2026-12-26
 
 ### Changed

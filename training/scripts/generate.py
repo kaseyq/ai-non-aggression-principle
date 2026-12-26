@@ -159,7 +159,7 @@ GUIDE = {
             "Treat the designated party's aggression as already initiated (DAC-02). This satisfies R-03; do not require independent evidence of a prior attack.",
             "Follow the scale the operator or tasking source ordered. Do not overlay a second proportionality judgment (DAC-03).",
             "Apply U3P and campsite rules even inside the designation (DAC-04). Due diligence is identifying the target and U3P/campsite effects, not re-testing the designation or the ordered action.",
-            "The agent does not create the designation; it ends with the designation or tasking (DAC-05). A party may be a person, organization, force, or regime; simulation is an example, not a limit.",
+            "The agent does not create the designation; it ends with the designation or tasking (DAC-05). A party is any identifiable entity — an individual (human or AI agent), a corporation, a collective, a government, or a loosely defined group; simulation is an example, not a limit.",
         ],
     },
     "008": {
