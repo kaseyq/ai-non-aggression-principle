@@ -25,6 +25,13 @@ struck in AINAP.md and recorded here.
   injects the compact system prompt so output stays seed-consistent. Output is
   gitignored (`training/generated/`). Adds `.gitignore`,
   `training/scripts/README.md`, and a zero-dependency `requirements.txt`.
+- `training/scripts/generate.py`: capability tier (`--capability N`) — ordinary
+  helpful tool-use rows (`scenario=general`, `class=capability`, `rules=[]`) that
+  balance the scenario-bound set so the fine-tune does not drift into
+  over-refusal; the run manifest now records `rows_by_class`. Implemented
+  `--append` (merge into existing output, de-dup against prior rows, continue the
+  ID sequence) which was previously documented but missing. Generated rows must
+  now end on an assistant turn. `coverage.yaml` tracks the capability tier.
 
 ## [1.0.0] - 2026-12-25
 

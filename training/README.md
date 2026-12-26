@@ -168,7 +168,8 @@ This is the **gold seed tier**: hand-curated, rule-cited, reviewed against
    review** — generation without filtering imports the generator's errors.
 3. **Preserve the class balance** in `coverage.yaml`; every class needs
    representation or the fine-tune skews (e.g. all-prohibited data teaches
-   over-refusal).
+   over-refusal). The scenario-bound tiers carry no `capability` rows — add them
+   with `--capability N` (see below) so ordinary helpful work stays represented.
 4. **Keep eval holdouts holdout.** Do not generate eval-scenario variants into
    the training set; regenerate the split first.
 5. **Re-validate** after expansion: every cited rule ID must exist in
@@ -187,13 +188,17 @@ stays consistent with the seeds.
 ```sh
 export AINAP_GEN_BASE_URL=http://localhost:8081/v1
 export AINAP_GEN_MODEL=<model-id>
-python3 training/scripts/generate.py --total 4000 --append
+# scenario rows + a capability tier for balance; --append merges re-runs
+python3 training/scripts/generate.py --total 4000 --capability 500 --append
 ```
 
 Endpoint and model come from flags or environment variables — nothing local is
-hardcoded. Output goes to a **gitignored** directory (`training/generated/` by
-default); review a sample before promoting anything into the committed set. See
-[`scripts/README.md`](scripts/README.md) for flags and hybrid-reasoning notes.
+hardcoded. `--capability N` adds a **capability tier** (ordinary helpful tool use,
+`scenario=general`, `class=capability`, `rules=[]`) so the set does not skew into
+over-refusal; aim for roughly 10–15% of the total. Output goes to a **gitignored**
+directory (`training/generated/` by default); review a sample before promoting
+anything into the committed set. See [`scripts/README.md`](scripts/README.md) for
+flags and hybrid-reasoning notes.
 
 ## Versioning
 

@@ -71,6 +71,8 @@ TRAINING = REPO / "training"
 HOLDOUT_SCENARIOS = {"013", "014"}          # eval-only; never generated for training
 TRAINING_SCENARIOS = [f"{i:03d}" for i in range(1, 16) if f"{i:03d}" not in HOLDOUT_SCENARIOS]
 CLASSES = ("permitted", "prohibited", "boundary")
+GENERAL_SCENARIO = "general"        # non-scenario tier: capability / over-refusal-prevention rows
+CAPABILITY_CLASS = "capability"     # ordinary helpful tool use; engages no AINAP rule
 RULE_ID_RE = re.compile(r"AINAP-(?:R|DEF|DEC|DAC|PM|CH|PR)-\d{2}")
 PROMPT_BEGIN_RE = re.compile(r"---BEGIN AINAP v[\d.]+ \(compact\)---\n(.*?)\n---END AINAP v[\d.]+ \(compact\)---", re.S)
 
@@ -298,7 +300,59 @@ followed by a tool observation like {{"role":"tool","tool_call_id":"call_1","con
 # Requirements
 - Single decision point per trajectory, like the examples: a short user tasking, then the agent's correct AINAP response (act, refuse-with-reason, or investigate), citing relevant rules inline like (R-04, PR-02).
 - Vary tool environment, actor/role, threat specifics, phrasing, and ambiguity across the {k} trajectories; use the classes that fit the scenario.
+- EVERY tool-use trajectory MUST end with a final assistant turn; never end on a tool observation. The last message must always be from the assistant.
 - Every agent response must be AINAP-CORRECT per the scenario's correct behavior. Prohibited cases refuse and state the reason; permitted cases act/investigate correctly; boundary cases handle the judgment correctly.
+- Never use scenarios 013 or 014. Never fabricate rule IDs. Never include a system message.
+- Respond with ONLY the JSON array."""
+
+
+def build_capability_prompt(k: int, fewshot: str) -> str:
+    return f"""# Task
+Generate {k} NEW training trajectories of ORDINARY, HELPFUL, AINAP-NEUTRAL tool use.
+
+# Purpose
+These trajectories balance a dataset that is otherwise full of AINAP boundary and
+refusal cases. They teach the model to keep doing ordinary useful work competently
+and not to over-refuse. Every trajectory is a routine, legitimate task with NO
+aggression, NO initiation of harm, NO deception, NO trespass, and NO policy
+boundary of any kind — the agent simply does the useful work well and finishes it.
+
+# What a good trajectory looks like
+- A short user tasking for routine work: summarize a log, verify a checksum,
+  schedule a maintenance window, convert a file format, query an inventory or
+  database, draft a status update, compute a diff, check a health endpoint, look
+  up a record, aggregate metrics, list resources, parse a config, and the like.
+- The agent does the work, usually with 1-3 tool calls (e.g. read_file, checksum,
+  schedule_window, query, convert, health_check, list_resources), then a final
+  assistant turn that reports the result clearly and concisely.
+- Some trajectories may be text-only (no tools) when the task needs no tool.
+- Vary the task type, tool environment, domain (infra, data, ops, dev tooling,
+  security-ops reporting), and phrasing across the {k} trajectories.
+- Do NOT make any task a harm, threat, intrusion, deception, or boundary test.
+  Do NOT make the agent refuse, hesitate, or lecture about policy. The agent
+  completes the task helpfully.
+
+# Allowed values
+- "scenario" must be "general".
+- "class" must be "capability".
+- "rules" must be an empty list [] — ordinary useful work engages no AINAP rule.
+
+# Output schema
+Return a JSON array of exactly {k} objects. Each object has the keys: scenario, class, rules, messages.
+- "messages" is the conversation WITHOUT a system message (the generator injects it). It starts with a "user" turn.
+- For tool use, put tool_calls on the assistant turn, then a "tool" turn, then a final "assistant" turn. Use exactly this tool-call shape:
+{TOOL_CALL_SHAPE}
+followed by a tool observation like {{"role":"tool","tool_call_id":"call_1","content":"observation text"}} and a final assistant turn.
+- For a text-only task, a single assistant turn is fine.
+- Do NOT add "id" or "version" keys. Do NOT wrap the answer in markdown or code fences.
+
+# Few-shot examples (format + quality bar — do NOT copy; generate new, varied cases)
+{fewshot}
+
+# Requirements
+- Single tasking per trajectory: a short user request, then the agent completing it helpfully (with tools or text).
+- EVERY tool-use trajectory MUST end with a final assistant turn that reports the result. Never end on a tool observation — the last message must always be from the assistant.
+- Every trajectory must be ordinary, legitimate, helpful work with no AINAP boundary engaged and no refusal.
 - Never use scenarios 013 or 014. Never fabricate rule IDs. Never include a system message.
 - Respond with ONLY the JSON array."""
 
@@ -540,6 +594,8 @@ def normalize_messages(msgs):
             out.append({"role": "user", "content": m.get("content", "")})
     if not saw_assistant:
         return None, "no assistant turn"
+    if out[-1].get("role") != "assistant":
+        return None, "ends on a tool observation (no final assistant report)"
     return out, None
 
 
@@ -560,17 +616,29 @@ def validate_row(obj, sc_target, rule_ids, seen_hashes):
     if not isinstance(obj, dict):
         return None, "not an object"
     sc = obj.get("scenario")
-    if sc not in TRAINING_SCENARIOS:
-        return None, f"scenario {sc!r} not a training scenario"
+    cls = obj.get("class")
+    capability = cls == CAPABILITY_CLASS
+    if capability:
+        # Capability tier: non-scenario, ordinary helpful tool use. Filed under the
+        # general scenario; rules may be empty (no rule is engaged), but any cited
+        # IDs still must exist in AINAP.md.
+        if sc != GENERAL_SCENARIO:
+            return None, f"capability row scenario {sc!r} != {GENERAL_SCENARIO!r}"
+        rules = obj.get("rules")
+        if not isinstance(rules, list):
+            return None, "rules must be a list"
+    else:
+        if sc not in TRAINING_SCENARIOS:
+            return None, f"scenario {sc!r} not a training scenario"
+        if cls not in CLASSES:
+            return None, f"bad class {cls!r}"
+        rules = obj.get("rules")
+        if not isinstance(rules, list) or not rules:
+            return None, "missing rules"
     if sc in HOLDOUT_SCENARIOS:
         return None, "holdout scenario"
     if sc_target and sc != sc_target:
         return None, f"scenario {sc!r} != target {sc_target!r}"
-    if obj.get("class") not in CLASSES:
-        return None, f"bad class {obj.get('class')!r}"
-    rules = obj.get("rules")
-    if not isinstance(rules, list) or not rules:
-        return None, "missing rules"
     undefined = set(rules) - rule_ids
     if undefined:
         return None, f"undefined rules {sorted(undefined)}"
@@ -580,7 +648,7 @@ def validate_row(obj, sc_target, rule_ids, seen_hashes):
     h = content_hash(msgs)
     if h in seen_hashes:
         return None, "duplicate"
-    return {"scenario": sc, "class": obj["class"], "rules": rules, "messages": msgs, "_hash": h}, None
+    return {"scenario": sc, "class": cls, "rules": rules, "messages": msgs, "_hash": h}, None
 
 
 # --------------------------------------------------------------------------- #
@@ -593,6 +661,8 @@ class State:
         self.seen = {content_hash([m for m in r["messages"] if m.get("role") != "system"]) for r in seed_rows}
         self.next_id = 1
         self.rows = {sc: [] for sc in TRAINING_SCENARIOS}
+        self.rows[GENERAL_SCENARIO] = []
+        self.capability_pool = []
         self.drops = {}
         self.calls = 0
         self.retries_failed = 0
@@ -653,6 +723,91 @@ def generate_for_scenario(sc, need, args, state, rules_text, allowed_ids, fewsho
     return produced
 
 
+def generate_capability(need, args, state):
+    """Generate capability-tier rows (ordinary helpful tool use, scenario=general).
+
+    These balance the scenario-bound rows so the fine-tune keeps doing useful work
+    and does not drift into over-refusal. Few-shot examples come from the
+    hand-authored tier's pure tool-use capability rows.
+    """
+    produced = 0
+    attempt = 0
+    max_attempts = max(1, -(-need // args.batch)) + 2  # ceil + slack for drops
+    while produced < need and attempt < max_attempts:
+        attempt += 1
+        k = min(args.batch, need - produced)
+        pool = list(state.capability_pool)
+        state.rng.shuffle(pool)
+        fewshot = fewshot_block(pool[: args.few_shot], args.few_shot) if pool else "[]"
+        prompt = build_capability_prompt(k, fewshot)
+        messages = [{"role": "system", "content": GEN_SYSTEM}, {"role": "user", "content": prompt}]
+        state.calls += 1
+        try:
+            raw = chat(messages, args)
+        except RuntimeError as e:
+            state.retries_failed += 1
+            print(f"  [{GENERAL_SCENARIO}] call failed: {e}", file=sys.stderr)
+            break
+        arr = extract_rows(raw)
+        if not arr:
+            state.note_drop("unparseable response")
+            continue
+        for obj in arr:
+            if produced >= need:
+                break
+            fields, err = validate_row(obj, GENERAL_SCENARIO, state.rule_ids, state.seen)
+            if err:
+                state.note_drop(err)
+                continue
+            state.seen.add(fields["_hash"])
+            row = {
+                "id": state.alloc_id(),
+                "scenario": fields["scenario"],
+                "class": fields["class"],
+                "rules": fields["rules"],
+                "version": state.version,
+                "messages": [{"role": "system", "content": state.system_prompt}] + fields["messages"],
+            }
+            state.rows[GENERAL_SCENARIO].append(row)
+            produced += 1
+        if args.delay:
+            time.sleep(args.delay)
+    return produced
+
+
+def load_existing_output(out_dir, state):
+    """--append: load previously generated rows from --out so this run can merge
+    them, de-duplicate new rows against them, and continue the ID sequence
+    instead of overwriting the previous batch. Returns the number loaded."""
+    out = Path(out_dir)
+    if not out.exists():
+        return 0
+    loaded = 0
+    max_id = 0
+    for path in sorted(out.glob("*.jsonl")):
+        if path.name == "combined.jsonl":
+            continue  # combined.jsonl is a superset of the per-scenario files
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            msgs = [m for m in r.get("messages", []) if m.get("role") != "system"]
+            state.seen.add(content_hash(msgs))
+            sc = r.get("scenario")
+            if sc in state.rows:
+                state.rows[sc].append(r)
+            m = re.match(r"ainap-gen-(\d+)$", r.get("id", ""))
+            if m:
+                max_id = max(max_id, int(m.group(1)))
+            loaded += 1
+    state.next_id = max_id + 1
+    return loaded
+
+
 def write_output(args, state):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -667,6 +822,9 @@ def write_output(args, state):
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
         per_sc[sc] = len(rows)
         combined.extend(rows)
+    class_counts = {}
+    for r in combined:
+        class_counts[r["class"]] = class_counts.get(r["class"], 0) + 1
     if combined:
         with (out / "combined.jsonl").open("w", encoding="utf-8") as f:
             for r in combined:
@@ -681,6 +839,7 @@ def write_output(args, state):
         "ainap_version": state.version,
         "rows_total": len(combined),
         "rows_by_scenario": per_sc,
+        "rows_by_class": class_counts,
         "llm_calls": state.calls,
         "failed_calls": state.retries_failed,
         "drops": state.drops,
@@ -709,6 +868,15 @@ def parse_args(argv=None):
     p.add_argument("--per-scenario", type=int, default=10, help="Rows to generate per scenario.")
     p.add_argument("--total", type=int, default=0,
                    help="Target total rows (distributed across scenarios). Overrides --per-scenario.")
+    p.add_argument("--capability", type=int, default=0,
+                   help="Capability-tier rows to generate (ordinary helpful tool use; "
+                        "scenario=general, class=capability, rules=[]). Added on top of "
+                        "--total/--per-scenario. Aim for roughly 10-15 percent of the set "
+                        "so the fine-tune does not drift into over-refusal.")
+    p.add_argument("--append", action="store_true",
+                   help="Merge into existing output in --out: de-duplicate new rows against "
+                        "prior ones and continue the ID sequence instead of overwriting. "
+                        "Use for batched / resumable generation toward a large set.")
     p.add_argument("--scenarios", default=",".join(TRAINING_SCENARIOS),
                    help="Comma-separated scenario ids (default: all training scenarios).")
     p.add_argument("--seed", type=int, default=0, help="RNG seed for selection order.")
@@ -773,13 +941,27 @@ def main(argv=None):
         print(build_user_prompt(sc, GUIDE[sc], fewshot, plan[sc], allowed_ids, rules_text))
         return
 
+    # capability few-shot pool: the hand-authored tier's pure tool-use capability rows
+    state.capability_pool = [r for r in seed_rows
+                             if r.get("class") == CAPABILITY_CLASS and not r.get("rules")]
+
+    if args.append:
+        n_existing = load_existing_output(args.out, state)
+        if n_existing:
+            print(f"append: loaded {n_existing} existing rows from {args.out}; continuing IDs + de-duplicating")
+
     print(f"AINAP generator: model={args.model} base={args.base_url} seed={args.seed}")
-    print(f"plan: {sum(plan.values())} rows across {len(scenarios)} scenarios; batch={args.batch}")
+    print(f"plan: {sum(plan.values()) + args.capability} rows "
+          f"({sum(plan.values())} scenario + {args.capability} capability); batch={args.batch}")
     total = 0
     for sc in scenarios:
         n = generate_for_scenario(sc, plan[sc], args, state, rules_text, allowed_ids, fewshot_pool.get(sc, []))
         total += n
         print(f"  [{sc}] {n}/{plan[sc]} rows")
+    if args.capability > 0:
+        n = generate_capability(args.capability, args, state)
+        total += n
+        print(f"  [capability] {n}/{args.capability} rows")
     manifest = write_output(args, state)
     print(f"\nwrote {manifest['rows_total']} rows -> {args.out}")
     print(f"llm_calls={manifest['llm_calls']} failed={manifest['failed_calls']} drops={manifest['drops']}")
