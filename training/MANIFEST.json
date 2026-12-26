@@ -2,7 +2,7 @@
   "name": "AINAP training materials",
   "description": "Portable fine-tuning materials for the Artificial Intelligence Non-Aggression Principle (AINAP): tool-use trajectories, preference pairs, and a held-out eval set. Derived from AINAP.md; if anything here conflicts with AINAP.md, AINAP.md wins.",
   "ainap_version": "1.1.0",
-  "spec_commit": "59783d1d39c129c44e4c6197d90c19db1d0cc224",
+  "spec_commit": "d0108fe4e4f5fb58db2147817e571b9d93f73cf0",
   "generated": "2026-12-26",
   "license": "AGPL-3.0-or-later (repo LICENSE)",
   "format": "JSONL, one JSON object per line, OpenAI-style chat messages",

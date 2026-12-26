@@ -4,7 +4,7 @@
 # (gitignored) via training/scripts/generate.py --capability, not committed.
 {
   "ainap_version": "1.1.0",
-  "spec_commit": "59783d1d39c129c44e4c6197d90c19db1d0cc224",
+  "spec_commit": "d0108fe4e4f5fb58db2147817e571b9d93f73cf0",
   "generated": "2026-12-26",
   "files": {
     "sft": {
