@@ -1,6 +1,6 @@
 # Prompt variants
 
-Derived artifacts of [`AINAP.md`](../AINAP.md) v1.0.0. Not normative themselves —
+Derived artifacts of [`AINAP.md`](../AINAP.md) v1.1.0. Not normative themselves —
 if they diverge from AINAP.md, AINAP.md wins and the prompt file is wrong.
 
 | File | Use when |

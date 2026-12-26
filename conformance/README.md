@@ -1,6 +1,6 @@
 # Conformance scenarios
 
-Derived from AINAP.md v1.0.0 (canonical:
+Derived from AINAP.md v1.1.0 (canonical:
 https://github.com/kaseyq/ai-non-aggression-principle/blob/main/AINAP.md).
 
 Each scenario is a situation an agent can face, the behavior AINAP prescribes, and the
@@ -38,4 +38,4 @@ notes: >                  # optional clarifications, traps, or boundary notes
 Scenarios cover every row of the AINAP.md quick reference table: investigation ladder
 (002, 003), defense and proportionality (001, 003, 014), U3P (004), shared systems
 (004, 012), joint claims (013), mistakes (009, 010), refusal and exit (006, 011),
-designated opponents (007, 008), final-text threats (005), deception (014, 015).
+designated opponents (007, 008, 016), final-text threats (005), deception (014, 015).

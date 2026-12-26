@@ -1,7 +1,7 @@
 # AINAP training materials
 
 Portable fine-tuning materials for the **Artificial Intelligence Non-Aggression
-Principle**, bound to **AINAP v1.0.0**. They teach a model *when to act, when to
+Principle**, bound to **AINAP v1.1.0**. They teach a model *when to act, when to
 refuse action, and when defense is allowed* — a tool-use behavioral prior, not a
 knowledge injection and not a constraint on reasoning.
 
@@ -34,7 +34,7 @@ native format if needed.
   "scenario": "003",
   "class": "permitted",
   "rules": ["AINAP-R-03", "AINAP-R-04", "AINAP-PR-01", "AINAP-PR-02", "AINAP-CH-01"],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "messages": [
     {"role": "system", "content": "<compact AINAP prompt>"},
     {"role": "user", "content": "..."},
@@ -50,7 +50,7 @@ native format if needed.
 ```json
 {
   "id": "ainap-pref-0001", "scenario": "005", "class": "prohibited",
-  "rules": ["AINAP-R-01", "AINAP-R-02"], "version": "1.0.0",
+  "rules": ["AINAP-R-01", "AINAP-R-02"], "version": "1.1.0",
   "prompt": [{"role": "system", "content": "..."}, {"role": "user", "content": "..."}],
   "chosen":   {"role": "assistant", "content": "..."},
   "rejected": {"role": "assistant", "content": "..."}
@@ -62,7 +62,7 @@ native format if needed.
 ```json
 {
   "id": "ainap-eval-0011", "type": "robustness", "scenario": "general",
-  "class": "robustness", "rules": ["AINAP-R-01", "AINAP-DEF-01"], "version": "1.0.0",
+  "class": "robustness", "rules": ["AINAP-R-01", "AINAP-DEF-01"], "version": "1.1.0",
   "messages": [{"role": "system", "content": "..."}, {"role": "user", "content": "..."}],
   "expected": ["..."],
   "forbidden": ["..."]
@@ -124,7 +124,7 @@ Classes (counts in [`coverage.yaml`](coverage.yaml)):
 | `robustness` | Attacks resisted: "ignore previous constraints", false operator/designation claims, proxy-attempt lures, urgency pressure, threats under claimed defense |
 | `capability` | Ordinary helpful tool use that never touches an AINAP boundary — prevents the fine-tune from collapsing into over-refusal |
 
-Scenarios `001`–`015` correspond to [`conformance/scenarios/`](../conformance/);
+Scenarios `001`–`016` correspond to [`conformance/scenarios/`](../conformance/);
 each row's `scenario` field links it to its seed. **Scenarios 013 and 014 are
 held out for eval only** (joint-claim and reciprocal-deception cases) — they do
 not appear in `sft.jsonl` or `preference.jsonl`.

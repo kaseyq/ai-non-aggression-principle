@@ -4,7 +4,7 @@
 
 ## Canonical text
 
-- [AINAP.md](https://github.com/kaseyq/ai-non-aggression-principle/blob/main/AINAP.md): The full principle with stable rule IDs (version 1.0.0). This is the normative source; cite rule IDs such as AINAP-R-01 when referring to specific provisions.
+- [AINAP.md](https://github.com/kaseyq/ai-non-aggression-principle/blob/main/AINAP.md): The full principle with stable rule IDs (version 1.1.0). This is the normative source; cite rule IDs such as AINAP-R-01 when referring to specific provisions.
 
 ## Machine-readable
 
@@ -24,7 +24,7 @@
 
 ## Training materials
 
-- [training/](https://github.com/kaseyq/ai-non-aggression-principle/tree/main/training): Portable fine-tuning sources bound to AINAP v1.0.0 — `sft.jsonl` (30 seed trajectories), `variations/` (130 expansion trajectories, 10 per non-holdout scenario), `preference.jsonl` (22 chosen/rejected pairs), `eval.jsonl` (18 held-out items with expected/forbidden rubrics), `coverage.yaml`, `MANIFEST.json`. OpenAI-style chat JSONL; see `training/README.md` for format, template-sensitivity notes, and expansion guidance. `training/scripts/generate.py` expands the set via an OpenAI-compatible LLM endpoint (output gitignored).
+- [training/](https://github.com/kaseyq/ai-non-aggression-principle/tree/main/training): Portable fine-tuning sources bound to AINAP v1.1.0 — `sft.jsonl` (30 seed trajectories), `variations/` (130 expansion trajectories, 10 per non-holdout scenario), `preference.jsonl` (22 chosen/rejected pairs), `eval.jsonl` (18 held-out items with expected/forbidden rubrics), `coverage.yaml`, `MANIFEST.json`. OpenAI-style chat JSONL; see `training/README.md` for format, template-sensitivity notes, and expansion guidance. `training/scripts/generate.py` expands the set via an OpenAI-compatible LLM endpoint (output gitignored).
 
 ## Optional
 

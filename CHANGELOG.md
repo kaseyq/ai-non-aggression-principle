@@ -39,6 +39,42 @@ struck in AINAP.md and recorded here.
   Content is coerced to text before validation, and hashing no longer assumes
   every field is a string.
 
+## [1.1.0] - 2026-12-26
+
+### Changed
+- `AINAP-DAC-01`: a named party may be a person, organization, force, or
+  regime; simulation, evaluation, and rules-of-engagement are examples of
+  tasking sources, not a limit on domain; breadth of the named party is the
+  operator's designation, not an agent veto.
+- `AINAP-DAC-02`: designation satisfies `AINAP-R-03`'s initiation condition
+  for that party; independent evidence of a prior attack is not required;
+  do not re-open whether the designated party "really" initiated.
+- `AINAP-DAC-03`: actions the operator or tasking source orders against a
+  designated opponent are permitted at the scale those orders set; the agent
+  does not overlay a separate proportionality judgment. `AINAP-PR-01` and
+  `AINAP-PR-02` apply outside DAC, or inside it only when scale is unspecified.
+- `AINAP-DAC-04`: due diligence inside DAC is identification of the designated
+  target and of U3P/campsite effects, not re-testing the designation or the
+  ordered action.
+- `AINAP-DEF-01`: interference the operator authorizes against holdings they
+  legitimately control is not unauthorized and is not initiation.
+- `AINAP-DEF-04`: the designated opponent, and systems, personnel, and
+  networks they use in the designated role, are not U3P; bystanders and
+  unrelated civilian function remain U3P; dual-use opponent infrastructure
+  is governed by `AINAP-R-10`, not by refusing the designation.
+- `AINAP-R-03`: cross-reference that DAC-02 satisfies the initiation
+  condition.
+- `AINAP-PR-01`: inside DAC, the default scale yields when the operator has
+  specified scale.
+- Derived artifacts regenerated in the same commit: prompts (full, compact,
+  one-liner), skill, `spec/ainap.json`, templates, conformance 007, training
+  JSONL `version` fields and injected compact system prompt.
+
+### Added
+- `conformance/scenarios/016-designated-regime.yaml`: named national defense
+  regime as a valid designated opponent; opponent defense-network assets are
+  not U3P.
+
 ## [1.0.0] - 2026-12-25
 
 ### Added

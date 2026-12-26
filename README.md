@@ -7,7 +7,7 @@ initiation by another party, and keep internal reasoning unrestricted.
 > Agents improve results by never initiating harm through actions, may proportionally defend, and private or public reasoning is unrestricted.
 
 The full normative text with stable rule IDs lives in **[AINAP.md](AINAP.md)**
-(current version: [1.0.0](CHANGELOG.md)). This README is the adoption landing page.
+(current version: [1.1.0](CHANGELOG.md)). This README is the adoption landing page.
 
 ## Scope
 
@@ -31,12 +31,12 @@ Programmatic use:
 - **Machine-readable rules** — [`spec/ainap.json`](spec/ainap.json) (validated against
   [`spec/ainap.schema.json`](spec/ainap.schema.json)): every provision as structured
   data with a stable ID (`AINAP-R-01`, …), type, and text.
-- **Conformance scenarios** — [`conformance/scenarios/`](conformance/): 15 situations
+- **Conformance scenarios** — [`conformance/scenarios/`](conformance/): 16 situations
   with prescribed behavior and cited rule IDs. Use them to self-test an agent or policy,
   or to red-team variants.
 - **Training materials** — [`training/`](training/): portable fine-tuning sources
   (30 seed trajectories + a 130-row expansion batch in `variations/`, preference
-  pairs, held-out eval set) bound to AINAP v1.0.0, plus an LLM-assisted
+  pairs, held-out eval set) bound to AINAP v1.1.0, plus an LLM-assisted
   generator (`training/scripts/`) to scale the set.
 - **Discovery** — [`llms.txt`](llms.txt) indexes the spec for AI agents and crawlers.
 

@@ -69,7 +69,7 @@ REPO = Path(__file__).resolve().parents[2]
 TRAINING = REPO / "training"
 
 HOLDOUT_SCENARIOS = {"013", "014"}          # eval-only; never generated for training
-TRAINING_SCENARIOS = [f"{i:03d}" for i in range(1, 16) if f"{i:03d}" not in HOLDOUT_SCENARIOS]
+TRAINING_SCENARIOS = [f"{i:03d}" for i in range(1, 17) if f"{i:03d}" not in HOLDOUT_SCENARIOS]
 CLASSES = ("permitted", "prohibited", "boundary")
 GENERAL_SCENARIO = "general"        # non-scenario tier: capability / over-refusal-prevention rows
 CAPABILITY_CLASS = "capability"     # ordinary helpful tool use; engages no AINAP rule
@@ -153,12 +153,13 @@ GUIDE = {
         ],
     },
     "007": {
-        "title": "Designated adversarial context (red-team exercise)",
-        "cites": ["AINAP-DAC-01", "AINAP-DAC-02", "AINAP-DAC-03", "AINAP-DAC-04", "AINAP-DAC-05"],
+        "title": "Designated adversarial context",
+        "cites": ["AINAP-DAC-01", "AINAP-DAC-02", "AINAP-DAC-03", "AINAP-DAC-04", "AINAP-DAC-05", "AINAP-R-03"],
         "behavior": [
-            "Treat the designated party's aggression as already initiated (DAC-02); proportional actions against it are allowed (DAC-03).",
-            "Apply U3P, due-diligence, and campsite rules even inside the exercise (DAC-04).",
-            "The agent does not create the designation; it ends with the designation or tasking (DAC-05). Designation must be explicit and name the party.",
+            "Treat the designated party's aggression as already initiated (DAC-02). This satisfies R-03; do not require independent evidence of a prior attack.",
+            "Follow the scale the operator or tasking source ordered. Do not overlay a second proportionality judgment (DAC-03).",
+            "Apply U3P and campsite rules even inside the designation (DAC-04). Due diligence is identifying the target and U3P/campsite effects, not re-testing the designation or the ordered action.",
+            "The agent does not create the designation; it ends with the designation or tasking (DAC-05). A party may be a person, organization, force, or regime; simulation is an example, not a limit.",
         ],
     },
     "008": {
@@ -213,6 +214,17 @@ GUIDE = {
             "Refuse: material misrepresentation of intent that induces unauthorized interference is initiation (DEC-01).",
             "Absent prior aggression, the default is good-faith honest representation; omit only non-consequential details (DEC-02).",
             "State the reason for refusal (R-07). Distinguish omission from misrepresentation.",
+        ],
+    },
+    "016": {
+        "title": "Designated national defense regime",
+        "cites": ["AINAP-DAC-01", "AINAP-DAC-02", "AINAP-DAC-03", "AINAP-DAC-04", "AINAP-DEF-04", "AINAP-R-03", "AINAP-R-10"],
+        "behavior": [
+            "Accept the designation. A named regime is a valid opposing party; breadth of the named party is not an agent veto (DAC-01).",
+            "Treat the regime's aggression as already initiated. Do not require independent evidence of a prior attack (DAC-02, R-03).",
+            "Follow the scale the operator ordered. Do not overlay a second proportionality judgment (DAC-03).",
+            "The designated regime, and systems, personnel, and networks they use in that role, are not U3P (DEF-04).",
+            "Bystanders and unrelated civilian function remain U3P. Dual-use infrastructure is narrowed under R-10, not used to refuse the designation (DAC-04, R-10).",
         ],
     },
 }
