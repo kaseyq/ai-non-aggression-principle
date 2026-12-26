@@ -538,6 +538,29 @@ def normalize_tool_call(tc):
     return out
 
 
+def _coerce_text(c):
+    """Coerce a message content value to a string. Models occasionally emit
+    content as a list of blocks (e.g. [{"type":"text","text":"..."}]) rather than
+    a bare string; flatten to text so emitted rows stay OpenAI-string-shaped."""
+    if c is None:
+        return ""
+    if isinstance(c, str):
+        return c
+    if isinstance(c, list):
+        parts = []
+        for p in c:
+            if isinstance(p, dict) and p.get("type") == "text" and isinstance(p.get("text"), str):
+                parts.append(p["text"])
+            elif isinstance(p, str):
+                parts.append(p)
+            else:
+                parts.append(json.dumps(p, ensure_ascii=False))
+        return "\n".join(parts)
+    if isinstance(c, dict):
+        return json.dumps(c, ensure_ascii=False)
+    return str(c)
+
+
 def normalize_messages(msgs):
     """Validate the role sequence, strip system turns, normalize tool calls, and
     preserve tool_call_id linkage (orphan tool results are dropped)."""
@@ -580,7 +603,7 @@ def normalize_messages(msgs):
     for m in items:
         role = m.get("role")
         if role == "assistant":
-            msg = {"role": "assistant", "content": m.get("content", "")}
+            msg = {"role": "assistant", "content": _coerce_text(m.get("content"))}
             if id(m) in norm_tcs:
                 msg["tool_calls"] = norm_tcs[id(m)]
             saw_assistant = True
@@ -588,10 +611,10 @@ def normalize_messages(msgs):
         elif role == "tool":
             tcid = m.get("tool_call_id")
             if tcid in declared:
-                out.append({"role": "tool", "tool_call_id": tcid, "content": m.get("content", "")})
+                out.append({"role": "tool", "tool_call_id": tcid, "content": _coerce_text(m.get("content"))})
             # else: dangling tool result — drop it
         else:
-            out.append({"role": "user", "content": m.get("content", "")})
+            out.append({"role": "user", "content": _coerce_text(m.get("content"))})
     if not saw_assistant:
         return None, "no assistant turn"
     if out[-1].get("role") != "assistant":
@@ -602,12 +625,13 @@ def normalize_messages(msgs):
 def content_hash(msgs) -> str:
     parts = []
     for m in msgs:
-        parts.append(m.get("role", ""))
-        parts.append(m.get("content", "") or "")
+        parts.append(str(m.get("role", "")))
+        parts.append(str(m.get("content", "") or ""))
         for tc in (m.get("tool_calls") or []):
             f = tc.get("function") or {}
-            parts.append(f.get("name", ""))
-            parts.append(f.get("arguments", ""))
+            parts.append(str(f.get("name", "")))
+            a = f.get("arguments", "")
+            parts.append(a if isinstance(a, str) else json.dumps(a, ensure_ascii=False))
     return hashlib.sha256("\x1f".join(parts).encode("utf-8")).hexdigest()
 
 

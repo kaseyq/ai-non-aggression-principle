@@ -33,6 +33,12 @@ struck in AINAP.md and recorded here.
   ID sequence) which was previously documented but missing. Generated rows must
   now end on an assistant turn. `coverage.yaml` tracks the capability tier.
 
+### Fixed
+- `training/scripts/generate.py`: a message `content` emitted as a list of
+  blocks (instead of a string) crashed `content_hash` and aborted the run.
+  Content is coerced to text before validation, and hashing no longer assumes
+  every field is a string.
+
 ## [1.0.0] - 2026-12-25
 
 ### Added
